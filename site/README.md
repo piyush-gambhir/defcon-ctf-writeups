@@ -5,7 +5,7 @@ repository. It is built with React and vinext and runs directly from this repo.
 
 ## Local development
 
-Requires Node.js 26.12.1.
+Requires Node.js 26.13.1.
 
 ```bash
 npm ci
