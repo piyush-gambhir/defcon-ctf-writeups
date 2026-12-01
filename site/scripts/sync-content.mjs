@@ -1,8 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteRoot = path.resolve(import.meta.dirname, "..");
 const repoRoot = path.resolve(siteRoot, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(repoRoot, "catalog", "challenges.json"), "utf8"));
 
