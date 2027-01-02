@@ -36,6 +36,7 @@ yarn-error.log*
 
 /dist/
 /.wrangler/
+/.cloudflare/
 /outputs/
 /work/
 /tsconfig.tsbuildinfo
