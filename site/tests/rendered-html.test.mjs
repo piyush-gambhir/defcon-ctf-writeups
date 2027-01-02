@@ -1,22 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-// Cloudflare builds import cloudflare: modules and must run in workerd.
-let worker;
+// Cloudflare builds import cloudflare: modules and must run in workerd, which
+// the preview server of the Cloudflare plugin does.
+let server;
+let origin;
 test.before(async () => {
-  const { unstable_dev } = await import("wrangler");
-  worker = await unstable_dev("dist/server/index.js", {
-    config: "dist/server/wrangler.json",
-    local: true,
-    persist: false,
-    logLevel: "error",
-    experimental: { disableExperimentalWarning: true, disableDevRegistry: true },
-  });
+  const { preview } = await import("vite");
+  server = await preview({ logLevel: "error", preview: { host: "127.0.0.1", port: 0 } });
+  const { port } = server.httpServer.address();
+  origin = `http://127.0.0.1:${port}`;
 });
-test.after(async () => { await worker?.stop(); });
+test.after(async () => { await server?.close(); });
 
 async function render(path = "/") {
-  return worker.fetch(`http://localhost${path}`, { headers: { accept: "text/html" } });
+  return fetch(`${origin}${path}`, { headers: { accept: "text/html" } });
 }
 
 test("server-renders the challenge archive", async () => {
