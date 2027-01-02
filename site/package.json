@@ -21,7 +21,7 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.72.4",
+    "@cloudflare/vite-plugin": "2.2.3",
     "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.3",
